@@ -77,10 +77,10 @@
 	release-after-ms = <TIMEOUT_STICKY_LEADER_KEY>;
 };
 &mmv {
-	time-to-max-speed-ms = <0>;
+	time-to-max-speed-ms = <300>;
 };
 &msc {
-	time-to-max-speed-ms = <0>;
+	time-to-max-speed-ms = <300>;
 };
 
 /*****************************************
@@ -90,11 +90,11 @@
 #define ARDUX_BASE_A DE_A
 #define ARDUX_BASE_R DE_R
 #define ARDUX_BASE_T DE_T
-#define ARDUX_BASE_S DE_S
+#define ARDUX_BASE_S DE_O
 #define ARDUX_BASE_E DE_E
-#define ARDUX_BASE_Y DE_Y
+#define ARDUX_BASE_Y DE_S
 #define ARDUX_BASE_I DE_I
-#define ARDUX_BASE_O DE_O
+#define ARDUX_BASE_O DE_SPACE
 #define ARDUX_COMBO_N DE_N
 #if ARDUX_COLEMAK
 #define ARDUX_BASE_A DE_T
@@ -120,10 +120,13 @@
 #define LAYER_ID_NAVIGATION 4
 #define LAYER_ID_BT_SEL 5
 #define LAYER_ID_MOUSE 6
-#define LAYER_ID_CUSTOM 7
-#define LAYER_ID_BIG_SYM 8
-#define LAYER_ID_BIG_FUNCTION 9
-#define LAYER_ID_QWERTY 10
+#define LAYER_ID_MEDIA 7
+#define LAYER_ID_COPY 8
+#define LAYER_ID_BIG_SYM 9
+#define LAYER_ID_BIG_FUNCTION 10
+#define LAYER_ID_QWERTY 11
+
+#define LAYER_IDS_NON_MOUSE LAYER_ID_BASE LAYER_ID_NUMBERS LAYER_ID_SYMBOLS LAYER_ID_PARENTHETICALS LAYER_ID_NAVIGATION LAYER_ID_BT_SEL LAYER_ID_MEDIA LAYER_ID_COPY LAYER_ID_BIG_SYM LAYER_ID_BIG_FUNCTION
 
 #define COMBO_NAME(TEXT, SUFFIX) TEXT##_##SUFFIX
 
@@ -137,13 +140,14 @@
 	/*****************************************
 	* 2 key combos
 	*****************************************/ \
-		COMBO_NAME(combo_enter, NAME_SUFFIX)      { timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_A MACRO_KEY_E>; bindings = <&kp ENTER>; }; \
-		COMBO_NAME(combo_control, NAME_SUFFIX)    { timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_E MACRO_KEY_S>; bindings = <&sk LCTRL>; }; \
-		COMBO_NAME(combo_gui, NAME_SUFFIX)        { timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_Y MACRO_KEY_S>; bindings = <&sk LGUI>; }; \
-		COMBO_NAME(combo_alt, NAME_SUFFIX)        { timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_I MACRO_KEY_S>; bindings = <&sk LALT>; }; \
-		COMBO_NAME(combo_backspace, NAME_SUFFIX)  { timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_E MACRO_KEY_R>; bindings = <&kp BACKSPACE>; }; \
-		COMBO_NAME(combo_delete, NAME_SUFFIX)     { timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_I MACRO_KEY_R>; bindings = <&kp DELETE>; }; \
-		COMBO_NAME(combo_shift_lock, NAME_SUFFIX) { timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_R MACRO_KEY_Y>; bindings = <&kt LSHFT>; }; \
+		COMBO_NAME(combo_enter, NAME_SUFFIX)      	{ layers = <LAYER_ID_BASE LAYER_ID_NUMBERS LAYER_ID_SYMBOLS LAYER_ID_PARENTHETICALS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_A MACRO_KEY_E>; bindings = <&kp ENTER>; }; \
+		COMBO_NAME(combo_control, NAME_SUFFIX)    	{ layers = <LAYER_IDS_NON_MOUSE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_E MACRO_KEY_S>; bindings = <&mht LCTRL LCTRL>; }; \
+		COMBO_NAME(combo_gui, NAME_SUFFIX)        	{ layers = <LAYER_IDS_NON_MOUSE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_Y MACRO_KEY_S>; bindings = <&sk LGUI>; }; \
+		COMBO_NAME(combo_alt, NAME_SUFFIX)        	{ layers = <LAYER_IDS_NON_MOUSE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_I MACRO_KEY_S>; bindings = <&sk LALT>; }; \
+		COMBO_NAME(combo_backspace, NAME_SUFFIX)  	{ layers = <LAYER_IDS_NON_MOUSE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_E MACRO_KEY_R>; bindings = <&kp BACKSPACE>; }; \
+		COMBO_NAME(combo_delete, NAME_SUFFIX)     	{ layers = <LAYER_ID_BASE LAYER_ID_NUMBERS LAYER_ID_SYMBOLS LAYER_ID_NAVIGATION>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_I MACRO_KEY_R>; bindings = <&kp DELETE>; }; \
+		COMBO_NAME(combo_tab, NAME_SUFFIX)			{ layers = <LAYER_ID_BASE LAYER_ID_NUMBERS LAYER_ID_SYMBOLS LAYER_ID_PARENTHETICALS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_R MACRO_KEY_Y>; bindings = <&kp TAB>; }; \
+		COMBO_NAME(combo_shifttab, NAME_SUFFIX)		{ layers = <LAYER_IDS_NON_MOUSE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_R MACRO_KEY_Y MACRO_KEY_E>; bindings = <&kp LS(TAB)>; }; \
  \
 		COMBO_NAME(combo_b, NAME_SUFFIX)           { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_E MACRO_KEY_O>; bindings = <&kp DE_B>; }; \
 		COMBO_NAME(combo_c, NAME_SUFFIX)           { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_E MACRO_KEY_Y>; bindings = <&kp DE_C>; }; \
@@ -158,8 +162,13 @@
 		COMBO_NAME(combo_k, NAME_SUFFIX)           { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_Y MACRO_KEY_O>; bindings = <&kp DE_K>; }; \
 		COMBO_NAME(combo_period, NAME_SUFFIX)      { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_A MACRO_KEY_Y>; bindings = <&kp DE_PERIOD>; }; \
 		COMBO_NAME(combo_comma, NAME_SUFFIX)       { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_A MACRO_KEY_I>; bindings = <&kp DE_COMMA>; }; \
-		COMBO_NAME(combo_slash, NAME_SUFFIX)       { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_A MACRO_KEY_O>; bindings = <&kp DE_SLASH>; }; \
-		COMBO_NAME(combo_exclamation, NAME_SUFFIX) { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_T MACRO_KEY_I>; bindings = <&kp DE_EXCL>; }; \
+		COMBO_NAME(combo_minus, NAME_SUFFIX)        { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_A MACRO_KEY_O>; bindings = <&kp DE_MINUS>; }; \
+		COMBO_NAME(combo_squote, NAME_SUFFIX)       { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_T MACRO_KEY_O>; bindings = <&kp DE_SQT>; }; \
+		COMBO_NAME(combo_dquote, NAME_SUFFIX)       { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_R MACRO_KEY_O>; bindings = <&kp DE_DQT>; }; \
+		COMBO_NAME(combo_exclamation, NAME_SUFFIX)  { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_T MACRO_KEY_I>; bindings = <&kp DE_EXCL>; }; \
+		COMBO_NAME(combo_question, NAME_SUFFIX)     { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_S MACRO_KEY_O>; bindings = <&kp DE_QUESTION>; }; \
+		COMBO_NAME(combo_y, NAME_SUFFIX)            { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_A MACRO_KEY_T>; bindings = <&kp DE_Y>; }; \
+		COMBO_NAME(combo_eszett, NAME_SUFFIX)       { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_E MACRO_KEY_T>; bindings = <&kp DE_ESZETT>; }; \
 		 \
 		COMBO_NAME(combo_seven, NAME_SUFFIX) { layers = <LAYER_ID_NUMBERS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_A MACRO_KEY_R>; bindings = <&kp DE_N7>; }; \
 		COMBO_NAME(combo_eight, NAME_SUFFIX) { layers = <LAYER_ID_NUMBERS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_R MACRO_KEY_T>; bindings = <&kp DE_N8>; }; \
@@ -170,12 +179,34 @@
 		COMBO_NAME(combo_num_comma, NAME_SUFFIX) { layers = <LAYER_ID_NUMBERS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_I MACRO_KEY_A>; bindings = <&kp DE_COMMA>; }; \
 		COMBO_NAME(combo_num_enter, NAME_SUFFIX)  { layers = <LAYER_ID_NUMBERS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_E MACRO_KEY_A>; bindings = <&kp ENTER>; }; \
  \
+		COMBO_NAME(combo_smaller, NAME_SUFFIX)   { layers = <LAYER_ID_PARENTHETICALS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_R MACRO_KEY_T>; bindings = <&kp DE_LESS_THAN>; }; \
+		COMBO_NAME(combo_greater, NAME_SUFFIX)   { layers = <LAYER_ID_PARENTHETICALS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_Y MACRO_KEY_I>; bindings = <&kp DE_GREATER_THAN>; }; \
+		COMBO_NAME(combo_and, NAME_SUFFIX)       { layers = <LAYER_ID_PARENTHETICALS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_T MACRO_KEY_S>; bindings = <&kp DE_AMPERSAND>; }; \
+		COMBO_NAME(combo_pipe, NAME_SUFFIX)      { layers = <LAYER_ID_PARENTHETICALS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_I MACRO_KEY_O>; bindings = <&kp DE_PIPE>; }; \
+		COMBO_NAME(combo_slash, NAME_SUFFIX)     { layers = <LAYER_ID_PARENTHETICALS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_Y MACRO_KEY_T>; bindings = <&kp DE_SLASH>; }; \
+		COMBO_NAME(combo_backslash, NAME_SUFFIX) { layers = <LAYER_ID_PARENTHETICALS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_R MACRO_KEY_I>; bindings = <&kp DE_BACKSLASH>; }; \
+ \
+		COMBO_NAME(combo_equal, NAME_SUFFIX)    { layers = <LAYER_ID_SYMBOLS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_R MACRO_KEY_T>; bindings = <&kp DE_EQUAL>; }; \
+		COMBO_NAME(combo_dollar, NAME_SUFFIX)   { layers = <LAYER_ID_SYMBOLS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_T MACRO_KEY_S>; bindings = <&kp DE_DOLLAR>; }; \
+		COMBO_NAME(combo_hash, NAME_SUFFIX)     { layers = <LAYER_ID_SYMBOLS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_Y MACRO_KEY_I>; bindings = <&kp DE_HASH>; }; \
+		COMBO_NAME(combo_euro, NAME_SUFFIX)     { layers = <LAYER_ID_SYMBOLS>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_I MACRO_KEY_O>; bindings = <&kp DE_EURO>; }; \
+ \
+		COMBO_NAME(combo_home, NAME_SUFFIX)     { layers = <LAYER_ID_NAVIGATION>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_A MACRO_KEY_R>; bindings = <&kp HOME>; }; \
+		COMBO_NAME(combo_end, NAME_SUFFIX)      { layers = <LAYER_ID_NAVIGATION>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_R MACRO_KEY_T>; bindings = <&kp END>; }; \
+		COMBO_NAME(combo_back, NAME_SUFFIX)     { layers = <LAYER_ID_NAVIGATION>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_A MACRO_KEY_E>; bindings = <&kp C_AC_BACK>; }; \
+		COMBO_NAME(combo_forward, NAME_SUFFIX)  { layers = <LAYER_ID_NAVIGATION>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_R MACRO_KEY_Y>; bindings = <&kp C_AC_FORWARD>; }; \
+ \
+		COMBO_NAME(combo_exit_mouse, NAME_SUFFIX)  { layers = <LAYER_ID_MOUSE>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_A MACRO_KEY_T>; bindings = <&tog LAYER_ID_MOUSE>; }; \
+ \
+		COMBO_NAME(combo_copy_cmd, NAME_SUFFIX)  { layers = <LAYER_ID_COPY>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_A MACRO_KEY_E>; bindings = <&kp LC(INS)>; }; \
+		COMBO_NAME(combo_paste_cmd, NAME_SUFFIX) { layers = <LAYER_ID_COPY>; timeout-ms = <TIMEOUT_COMBO_2>; key-positions = <MACRO_KEY_R MACRO_KEY_Y>; bindings = <&kp LS(INS)>; }; \
+ \
 		/*****************************************
 		 * 3 key combos
 		 *****************************************/ \
-		COMBO_NAME(combo_esc, NAME_SUFFIX)              { timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_A MACRO_KEY_R MACRO_KEY_O>; bindings = <&kp ESC>; }; \
-		COMBO_NAME(combo_layer_navigation, NAME_SUFFIX) { timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_R MACRO_KEY_E MACRO_KEY_I>; bindings = <&tog LAYER_ID_NAVIGATION>; }; \
-		COMBO_NAME(combo_layer_mouse, NAME_SUFFIX)      { timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_A MACRO_KEY_T MACRO_KEY_Y>; bindings = <&tog LAYER_ID_MOUSE>; }; \
+		COMBO_NAME(combo_esc, NAME_SUFFIX)              { layers = <LAYER_IDS_NON_MOUSE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_A MACRO_KEY_R MACRO_KEY_O>; bindings = <&kp ESC>; }; \
+		COMBO_NAME(combo_layer_navigation, NAME_SUFFIX) { layers = <LAYER_IDS_NON_MOUSE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_R MACRO_KEY_E MACRO_KEY_I>; bindings = <&tog LAYER_ID_NAVIGATION>; }; \
+		COMBO_NAME(combo_layer_mouse, NAME_SUFFIX)      { layers = <LAYER_IDS_NON_MOUSE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_A MACRO_KEY_T MACRO_KEY_Y>; bindings = <&tog LAYER_ID_MOUSE>; }; \
  \
 		COMBO_NAME(combo_m, NAME_SUFFIX)            { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_Y MACRO_KEY_I MACRO_KEY_O>; bindings = <&kp DE_M>; }; \
 		COMBO_NAME(combo_d, NAME_SUFFIX)            { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_A MACRO_KEY_R MACRO_KEY_T>; bindings = <&kp DE_D>; }; \
@@ -183,19 +214,36 @@
 		COMBO_NAME(combo_q, NAME_SUFFIX)            { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_A MACRO_KEY_T MACRO_KEY_S>; bindings = <&kp DE_Q>; }; \
 		COMBO_NAME(combo_x, NAME_SUFFIX)            { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_R MACRO_KEY_T MACRO_KEY_S>; bindings = <&kp DE_X>; }; \
 		COMBO_NAME(combo_l, NAME_SUFFIX)            { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_E MACRO_KEY_Y MACRO_KEY_I>; bindings = <&kp DE_L>; }; \
-		COMBO_NAME(combo_single_quote, NAME_SUFFIX) { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_A MACRO_KEY_Y MACRO_KEY_I>; bindings = <&kp DE_SQT>; }; \
+		COMBO_NAME(combo_colon, NAME_SUFFIX)        { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_A MACRO_KEY_Y MACRO_KEY_I>; bindings = <&kp DE_COLON>; }; \
+		COMBO_NAME(combo_semicolon, NAME_SUFFIX)    { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_A MACRO_KEY_I MACRO_KEY_O>; bindings = <&kp DE_SEMICOLON>; }; \
+		COMBO_NAME(combo_underscore, NAME_SUFFIX)   { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_A MACRO_KEY_Y MACRO_KEY_O>; bindings = <&kp DE_UNDERSCORE>; }; \
+		COMBO_NAME(combo_ae, NAME_SUFFIX)           { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_E MACRO_KEY_R MACRO_KEY_T>; bindings = <&kp DE_A_UMLAUT>; }; \
+		COMBO_NAME(combo_oe, NAME_SUFFIX)           { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_E MACRO_KEY_T MACRO_KEY_S>; bindings = <&kp DE_O_UMLAUT>; }; \
+		COMBO_NAME(combo_ue, NAME_SUFFIX)           { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_E MACRO_KEY_R MACRO_KEY_S>; bindings = <&kp DE_U_UMLAUT>; }; \
+		COMBO_NAME(combo_shiftenter, NAME_SUFFIX)   { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_A MACRO_KEY_S MACRO_KEY_E>; bindings = <&kp LS(ENTER)>; }; \
+ \
+		COMBO_NAME(combo_exclamation2, NAME_SUFFIX)  { layers = <LAYER_ID_PARENTHETICALS>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_R MACRO_KEY_T MACRO_KEY_S>; bindings = <&kp DE_EXCL>; }; \
+ \
+		COMBO_NAME(combo_period2, NAME_SUFFIX)       { layers = <LAYER_ID_NUMBERS>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_A MACRO_KEY_R MACRO_KEY_T>; bindings = <&kp DE_PERIOD>; }; \
+		COMBO_NAME(combo_comma2, NAME_SUFFIX)        { layers = <LAYER_ID_NUMBERS>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_E MACRO_KEY_Y MACRO_KEY_I>; bindings = <&kp DE_COMMA>; }; \
+ \
+		COMBO_NAME(combo_tilde, NAME_SUFFIX)        { layers = <LAYER_ID_SYMBOLS>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_R MACRO_KEY_T MACRO_KEY_S>; bindings = <&kp DE_TILDE>; }; \
+		COMBO_NAME(combo_grave, NAME_SUFFIX)        { layers = <LAYER_ID_SYMBOLS>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_Y MACRO_KEY_I MACRO_KEY_O>; bindings = <&kp DE_GRAVE>; }; \
+ \
+		COMBO_NAME(combo_pgup, NAME_SUFFIX)         { layers = <LAYER_ID_NAVIGATION>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_A MACRO_KEY_R MACRO_KEY_T>; bindings = <&kp PG_UP>; }; \
+		COMBO_NAME(combo_pgdown, NAME_SUFFIX)       { layers = <LAYER_ID_NAVIGATION>; timeout-ms = <TIMEOUT_COMBO_3>; key-positions = <MACRO_KEY_E MACRO_KEY_Y MACRO_KEY_I>; bindings = <&kp PG_DN>; }; \
 		 \
 		/*****************************************
 		 * 4 key combos
 		 *****************************************/ \
-		COMBO_NAME(combo_tab, NAME_SUFFIX)             { timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_A MACRO_KEY_R MACRO_KEY_T MACRO_KEY_O>; bindings = <&kp TAB>; }; \
-		COMBO_NAME(combo_space, NAME_SUFFIX)           { timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_E MACRO_KEY_Y MACRO_KEY_I MACRO_KEY_O>; bindings = <&kp SPACE>; }; \
-		COMBO_NAME(combo_shift, NAME_SUFFIX)           { timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_E MACRO_KEY_R MACRO_KEY_T MACRO_KEY_S>; bindings = <&sk LSHFT>; }; \
-		COMBO_NAME(combo_layer_bt_select, NAME_SUFFIX) { timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_A MACRO_KEY_E MACRO_KEY_S MACRO_KEY_O>; bindings = <&tog LAYER_ID_BT_SEL>; }; \
-		COMBO_NAME(combo_bt_clr, NAME_SUFFIX)          { timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_R MACRO_KEY_Y MACRO_KEY_T MACRO_KEY_I>; bindings = <&bt BT_CLR>; }; \
+		COMBO_NAME(combo_space, NAME_SUFFIX)           { layers = <LAYER_IDS_NON_MOUSE>; timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_E MACRO_KEY_Y MACRO_KEY_I MACRO_KEY_O>; bindings = <&kp DE_SPACE>; }; \
+		COMBO_NAME(combo_shift, NAME_SUFFIX)           { layers = <LAYER_IDS_NON_MOUSE>; timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_E MACRO_KEY_R MACRO_KEY_T MACRO_KEY_S>; bindings = <&mht LSHFT LSHFT>; }; \
+		COMBO_NAME(combo_layer_bt_select, NAME_SUFFIX) { layers = <LAYER_IDS_NON_MOUSE>; timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_A MACRO_KEY_E MACRO_KEY_S MACRO_KEY_O>; bindings = <&tog LAYER_ID_BT_SEL>; }; \
+		COMBO_NAME(combo_bt_clr, NAME_SUFFIX)          { layers = <LAYER_IDS_NON_MOUSE>; timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_R MACRO_KEY_Y MACRO_KEY_T MACRO_KEY_I>; bindings = <&bt BT_CLR>; }; \
  \
-		COMBO_NAME(combo_z, NAME_SUFFIX)         { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_A MACRO_KEY_R MACRO_KEY_T MACRO_KEY_S>; bindings = <&kp DE_Z>; }; \
-		COMBO_NAME(combo_caps_lock, NAME_SUFFIX) { layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_O MACRO_KEY_I MACRO_KEY_Y MACRO_KEY_A>; bindings = <&kp CAPS>; }; \
+		COMBO_NAME(combo_z, NAME_SUFFIX)			{ layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_A MACRO_KEY_R MACRO_KEY_T MACRO_KEY_S>; bindings = <&kp DE_Z>; }; \
+		COMBO_NAME(combo_shift_lock, NAME_SUFFIX)	{ layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_O MACRO_KEY_I MACRO_KEY_Y MACRO_KEY_A>; bindings = <&kt LSHFT>; }; \
+		COMBO_NAME(combo_sch, NAME_SUFFIX)			{ layers = <LAYER_ID_BASE>; timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <MACRO_KEY_E MACRO_KEY_R MACRO_KEY_I MACRO_KEY_O>; bindings = <&m_sch>; }; \
 
 /*****************************************
 * Standard ARDUX combo definitions
@@ -207,7 +255,7 @@
 		
 		// Function layer doesn't apply to non-big ardux presently
 		#if defined ARDUX_BIG
-		combo_layer_functions { key-positions = <KEY_F_TOP KEY_F_BOTTOM>; bindings = <&sl LAYER_ID_BIG_FUNCTION>; };
+		combo_layer_functions { layers = <LAYER_IDS_NON_MOUSE>; key-positions = <KEY_F_TOP KEY_F_BOTTOM>; bindings = <&sl LAYER_ID_BIG_FUNCTION>; };
 		#endif
 
 		#if defined KEY_A && defined KEY_R && defined KEY_T && defined KEY_S && defined KEY_E && defined KEY_Y && defined KEY_I && defined KEY_O
@@ -225,6 +273,15 @@
 		combo_layer_qwerty_left		{ layers = <LAYER_ID_BASE LAYER_ID_QWERTY>; timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <KEY_LOWEST_0_LEFT KEY_LOWEST_1_LEFT KEY_LOWEST_2_LEFT KEY_LOWEST_3_LEFT>; bindings = <&tog LAYER_ID_QWERTY>; };
 		combo_layer_qwerty_right	{ layers = <LAYER_ID_BASE LAYER_ID_QWERTY>; timeout-ms = <TIMEOUT_COMBO_4>; key-positions = <KEY_LOWEST_0_RIGHT KEY_LOWEST_1_RIGHT KEY_LOWEST_2_RIGHT KEY_LOWEST_3_RIGHT>; bindings = <&tog LAYER_ID_QWERTY>; };
 		#endif
+	};
+
+	macros {
+		m_sch: m_sch {
+			compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&kp S &kp C &kp H>;
+      display-name = "M_SCH";
+		};
 	};
 };
 
@@ -246,11 +303,23 @@
 		layer_parentheticals_kp: layer_parentheticals_kp { compatible = "zmk,behavior-hold-tap"; display-name = "layer_parentheticals_kp";
 						#binding-cells = <2>; tapping-term-ms = <TIMEOUT_LAYER_HOLD>; flavor = "tap-preferred";
 						bindings = <&mo>, <&kp>; };
+		layer_navigation_kp: layer_navigation_kp { compatible = "zmk,behavior-hold-tap"; display-name = "layer_navigation_kp";
+						#binding-cells = <2>; tapping-term-ms = <TIMEOUT_LAYER_HOLD>; flavor = "tap-preferred";
+						bindings = <&mo>, <&kp>; };
+		layer_media_kp: layer_media_kp { compatible = "zmk,behavior-hold-tap"; display-name = "layer_media_kp";
+						#binding-cells = <2>; tapping-term-ms = <TIMEOUT_LAYER_HOLD>; flavor = "tap-preferred";
+						bindings = <&mo>, <&kp>; };
 		layer_custom_kp: layer_custom_kp { compatible = "zmk,behavior-hold-tap"; display-name = "layer_custom_kp";
 						#binding-cells = <2>; tapping-term-ms = <TIMEOUT_LAYER_HOLD>; flavor = "tap-preferred";
 						bindings = <&mo>, <&kp>; };
 		ctrl_alt_kp: ctrl_alt_kp { compatible = "zmk,behavior-hold-tap"; display-name = "ctrl_alt_kp";
 						#binding-cells = <2>; tapping-term-ms = <TIMEOUT_LAYER_HOLD>; flavor = "tap-preferred";
 						bindings = <&sk>, <&sk>; };
+		layer_copy_kp: layer_copy_kp { compatible = "zmk,behavior-hold-tap"; display-name = "layer_copy_kp";
+						#binding-cells = <2>; tapping-term-ms = <TIMEOUT_LAYER_HOLD>; flavor = "tap-preferred";
+						bindings = <&mo>, <&kp>; };
+		mht: mod_hold_tap { compatible = "zmk,behavior-hold-tap"; display-name = "ctrl"; #binding-cells = <2>;
+						tapping-term-ms = <400>; flavor = "hold-preferred"; bindings = <&kp>, <&sk>;
+						hold-while-undecided-linger;};
 	};
 };
